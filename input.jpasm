@@ -1,0 +1,25 @@
+section text
+
+Hello:
+	lci x0, SYS_WRITE
+	lci x1, STDIN
+	lcstr x2, x3, hello
+	syscall
+	ret
+
+Main:
+	movi x4, 1000
+	movi x5, 1
+.repeat:
+	subi x4, x4, x5
+	jz x4, .skip
+	call Hello
+	jmp .repeat
+.skip:
+	ret
+
+section data
+
+SYS_WRITE: 1
+STDIN: 1
+hello: "Hello, World!\n"

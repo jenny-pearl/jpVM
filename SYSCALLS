@@ -1,0 +1,16 @@
+NAME         x0       ARGUMENTS
+============================================================
+SYS_EXIT   | 0      | x1 - exit value of executable
+-----------+--------+---------------------------------------
+SYS_WRITE  | 1      | x1 - file descriptor of write
+           |        | x2 - the pointer to the data
+           |        | x3 - amount of bytes to be written
+-----------+--------+---------------------------------------
+SYS_READ   | 2      | x1 - file descriptor of read
+           |        | x2 - the pointer to be read to
+           |        | x3 - amount of bytes to be read
+-----------+--------+---------------------------------------
+SYS_MMAP   | 3      | TO BE IMPLEMENTED
+-----------+--------+---------------------------------------
+SYS_MUNMAP | 4      | TO BE IMPLEMENTED
+------------------------------------------------------------

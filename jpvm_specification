@@ -1,0 +1,33 @@
+=============
+jpVM Binary File Format
+
+-------------
+Magic: jpVM\t\b\a\r
+-------------
+Amount of elements in constant pool:
+int_count -> a
+float_count -> b
+string_count -> c
+instruction_count -> d
+-------------
+Extra information that I don't have a proper title for yet:
+index_of_main_routine_in_instruction_array -> e
+-------------
+The constant pool:
+integer: 5 10 451 ... int_pool[a - 1]
+floats: 3.45 9.23 ... float_pool[b - 1]
+string: (len1)|string1| (len2)|string2| (len3)|string3| ... string_pool[c - 1]
+-------------
+Instructions: OP_MOVI OP_MOVI OP_ADD ... instructions[d - 1]
+-------------
+=============
+
+- Little-Endian.
+- Strings will be null terminated.
+
+Instructions
+
+64 bit
+
+| 8 bit |   8 bit   |   8 bit   |   8 bit   |  32  bit  |
+ Opcodes  Register1   Register2   Register3   Immediate
